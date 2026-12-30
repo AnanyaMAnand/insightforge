@@ -1,6 +1,5 @@
 import {
   AlertCircle,
-  AlertTriangle,
   BarChart3,
   ShieldAlert
 } from "lucide-react";

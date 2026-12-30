@@ -115,12 +115,30 @@ export async function getExplorerData(
   page: number = 1,
   limit: number = 50,
   search: string = ""
-) {
-  const response = await api.get(
+): Promise<ExplorerDataResponse> {
+  const response = await api.get<ExplorerDataResponse>(
     `/api/v1/datasets/${datasetId}/data`,
     {
       params: { mode, page, limit, search }
     }
   );
   return response.data;
+}
+
+export interface ExplorerDataColumn {
+  name: string;
+  dtype: string;
+  missing_count: number;
+  distinct_count: number;
+}
+
+export interface ExplorerDataResponse {
+  dataset_id: string;
+  mode: string;
+  page: number;
+  limit: number;
+  total_rows: number;
+  total_pages: number;
+  columns: ExplorerDataColumn[];
+  rows: Array<Record<string, unknown>>;
 }

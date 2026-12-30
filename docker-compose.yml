@@ -74,7 +74,7 @@ services:
   worker:
     build:
       context: ./backend
-    command: ["celery", "-A", "app.worker.celery_app", "worker", "--loglevel=INFO", "--concurrency=2", "--max-tasks-per-child=100"]
+    command: ["celery", "-A", "app.worker.celery_app", "worker", "--loglevel=INFO", "--concurrency=${CELERY_CONCURRENCY:-1}", "--max-tasks-per-child=100"]
     environment: *backend-environment
     volumes:
       - insightforge_storage:/app/storage

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import {
   useMutation,
   useQuery,
@@ -13,6 +13,11 @@ import {
 } from "../services/datasets";
 
 const activeDatasetEvent = "insightforge:active-dataset";
+const subscribeToActiveDataset = (onChange: () => void) => {
+  window.addEventListener(activeDatasetEvent, onChange);
+  return () => window.removeEventListener(activeDatasetEvent, onChange);
+};
+const getStoredActiveDatasetId = () => localStorage.getItem("activeDatasetId");
 const exampleDatasetNames = new Set([
   "sample_finance.json",
   "sample_retail.csv",
@@ -21,6 +26,11 @@ const exampleDatasetNames = new Set([
 
 export function setActiveDatasetId(datasetId: string) {
   localStorage.setItem("activeDatasetId", datasetId);
+  window.dispatchEvent(new Event(activeDatasetEvent));
+}
+
+function clearActiveDatasetId() {
+  localStorage.removeItem("activeDatasetId");
   window.dispatchEvent(new Event(activeDatasetEvent));
 }
 
@@ -33,8 +43,10 @@ export function useDatasets() {
 
 export function useCurrentDataset() {
   const datasets = useDatasets();
-  const [activeDatasetId, setActiveDatasetIdState] = useState(
-    () => localStorage.getItem("activeDatasetId")
+  const activeDatasetId = useSyncExternalStore(
+    subscribeToActiveDataset,
+    getStoredActiveDatasetId,
+    () => null,
   );
   const availableDatasets = (datasets.data?.datasets ?? []).filter(
     dataset =>
@@ -46,19 +58,10 @@ export function useCurrentDataset() {
     availableDatasets[0];
 
   useEffect(() => {
-    const syncActiveDataset = () => {
-      setActiveDatasetIdState(localStorage.getItem("activeDatasetId"));
-    };
-    window.addEventListener(activeDatasetEvent, syncActiveDataset);
-    return () => window.removeEventListener(activeDatasetEvent, syncActiveDataset);
-  }, []);
-
-  useEffect(() => {
     if (dataset && dataset.id !== activeDatasetId) {
       setActiveDatasetId(dataset.id);
     } else if (!dataset && activeDatasetId && datasets.data) {
-      localStorage.removeItem("activeDatasetId");
-      setActiveDatasetIdState(null);
+      clearActiveDatasetId();
     }
   }, [activeDatasetId, dataset, datasets.data]);
 

@@ -1,4 +1,5 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { Search, Database, CheckCircle2, RefreshCw, ChevronLeft, ChevronRight, Filter } from "lucide-react";
 import PageHeader from "../components/layout/PageHeader";
 import { getExplorerData } from "../services/analysis";
@@ -12,31 +13,14 @@ export default function DataExplorer() {
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
   const [searchInput, setSearchInput] = useState("");
-  const [data, setData] = useState<any>(null);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  const loadData = async () => {
-    if (!datasetId) {
-      setData(null);
-      setLoading(false);
-      return;
-    }
-    setLoading(true);
-    setError(null);
-    try {
-      const res = await getExplorerData(datasetId, mode, page, 50, search);
-      setData(res);
-    } catch (err: any) {
-      setError(err.message || "Failed to load dataset explorer.");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    loadData();
-  }, [datasetId, mode, page, search]);
+  const explorer = useQuery({
+    queryKey: ["explorer", datasetId, mode, page, search],
+    queryFn: () => getExplorerData(datasetId!, mode, page, 50, search),
+    enabled: Boolean(datasetId),
+  });
+  const data = explorer.data;
+  const loading = explorer.isLoading;
+  const error = explorer.error?.message ?? null;
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -110,7 +94,7 @@ export default function DataExplorer() {
       {/* Column Schema Stats Cards */}
       {data?.columns && (
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 mb-6">
-          {data.columns.map((col: any) => (
+          {data.columns.map((col) => (
             <div key={col.name} className="bg-slate-900 border border-slate-800/80 rounded-xl p-3 text-xs">
               <div className="text-slate-400 font-mono text-[11px] truncate mb-1" title={col.name}>
                 {col.name}
@@ -140,7 +124,7 @@ export default function DataExplorer() {
             <thead>
               <tr className="bg-slate-950 text-slate-400 border-b border-slate-800">
                 <th className="py-3 px-4 font-semibold text-slate-500">#</th>
-                {data?.columns?.map((col: any) => (
+                {data?.columns?.map((col) => (
                   <th key={col.name} className="py-3 px-4 font-semibold whitespace-nowrap">
                     {col.name}
                   </th>
@@ -162,12 +146,12 @@ export default function DataExplorer() {
                   </td>
                 </tr>
               ) : (
-                data?.rows?.map((row: any, i: number) => (
+                data?.rows?.map((row, i: number) => (
                   <tr key={i} className="border-b border-slate-800/50 hover:bg-slate-800/40 text-slate-300 transition-colors">
                     <td className="py-2.5 px-4 font-mono text-[11px] text-slate-500">
                       {(page - 1) * 50 + i + 1}
                     </td>
-                    {data?.columns?.map((col: any) => (
+                    {data?.columns?.map((col) => (
                       <td key={col.name} className="py-2.5 px-4 whitespace-nowrap max-w-xs truncate">
                         {row[col.name] !== "" && row[col.name] !== null ? (
                           String(row[col.name])

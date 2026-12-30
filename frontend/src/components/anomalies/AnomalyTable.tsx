@@ -1,8 +1,4 @@
-import {
-  ArrowDownRight,
-  ArrowUpRight,
-  ChevronRight
-} from "lucide-react";
+import { ChevronRight } from "lucide-react";
 
 import Badge from "../common/Badge";
 import DataTable, {

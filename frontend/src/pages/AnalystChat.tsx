@@ -3,6 +3,7 @@ import { Bot, FileText, MessageSquare, Send, Sparkles, Table as TableIcon, User,
 import { useCurrentDataset } from "../hooks/useDataset";
 import { getExplorerData } from "../services/analysis";
 import { uploadDocument } from "../services/documents";
+import type { Dataset } from "../types/dataset";
 
 interface ChatTableRow {
   label: string;
@@ -49,24 +50,34 @@ function assistantGreeting(filename: string, rows: number) {
 export default function AnalystChat() {
   const datasets = useCurrentDataset();
   const dataset = datasets.dataset;
+  if (datasets.isLoading) {
+    return <div className="chat-state"><span className="chat-state__loader" /> Loading your workspace…</div>;
+  }
+  if (datasets.isError) {
+    return <div className="chat-state chat-state--error">Your datasets could not be loaded: {datasets.error.message}</div>;
+  }
+  return (
+    <AnalystChatWorkspace
+      key={dataset?.id ?? "no-dataset"}
+      dataset={dataset}
+    />
+  );
+}
+
+function AnalystChatWorkspace({ dataset }: { dataset?: Dataset }) {
   const datasetId = dataset?.id;
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const documentInput = useRef<HTMLInputElement>(null);
   const [columns, setColumns] = useState<DatasetColumn[]>([]);
-  const [messages, setMessages] = useState<Message[]>([]);
+  const [messages, setMessages] = useState<Message[]>(() => dataset ? [{
+    id: createId(),
+    sender: "agent",
+    text: assistantGreeting(dataset.filename ?? dataset.name ?? "this dataset", dataset.row_count ?? 0),
+    timestamp: now(),
+  }] : []);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [documentStatus, setDocumentStatus] = useState("");
-
-  useEffect(() => {
-    setMessages(dataset ? [{
-      id: createId(),
-      sender: "agent",
-      text: assistantGreeting(dataset.filename ?? dataset.name ?? "this dataset", dataset.row_count ?? 0),
-      timestamp: now(),
-    }] : []);
-    setColumns([]);
-  }, [dataset?.id]);
 
   useEffect(() => {
     if (!datasetId) return;
@@ -207,12 +218,6 @@ export default function AnalystChat() {
     }
   };
 
-  if (datasets.isLoading) {
-    return <div className="chat-state"><span className="chat-state__loader" /> Loading your workspace…</div>;
-  }
-  if (datasets.isError) {
-    return <div className="chat-state chat-state--error">Your datasets could not be loaded: {datasets.error.message}</div>;
-  }
   if (!dataset) {
     return (
       <div className="chat-empty">

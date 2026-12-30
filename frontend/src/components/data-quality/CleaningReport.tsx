@@ -1,8 +1,17 @@
 import { CheckCircle2, ShieldCheck, Info } from "lucide-react";
 
 interface CleaningReportProps {
-  operations?: any[];
-  cleaning_log?: any[];
+  operations?: CleaningEntry[];
+  cleaning_log?: CleaningEntry[];
+}
+
+interface CleaningEntry {
+  step?: string;
+  name?: string;
+  action?: string;
+  description?: string;
+  details?: string;
+  impact?: string;
 }
 
 export default function CleaningReport({ operations = [], cleaning_log = [] }: CleaningReportProps) {

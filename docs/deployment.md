@@ -41,6 +41,27 @@ startup. The first request to the domain triggers certificate issuance, which
 requires correct DNS and reachable ports 80 and 443. Caddy's certificate and
 configuration data are stored in persistent Docker volumes.
 
+### No-cost Oracle Cloud option
+
+OCI currently includes up to 1,500 Ampere A1 OCPU-hours and 9,000 GB-hours
+monthly, equivalent to 2 OCPUs and 12 GB RAM, plus 200 GB of Always Free block
+storage. Those limits fit this Compose stack for a small deployment; keep
+`CELERY_CONCURRENCY=1` and monitor memory during large analyses. Free capacity
+can be unavailable in a region. Oracle requires payment-card verification to
+create an account, so review the account's Always Free limits before launching
+anything and keep the VM within them. See Oracle's [Always Free resources](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm)
+and [sign-up requirements](https://docs.oracle.com/en-us/iaas/Content/GSG/Tasks/signingup_topic-Sign_Up_for_Free_Oracle_Cloud_Promotion.htm).
+
+If you do not own a domain, [DuckDNS](https://www.duckdns.org/faqs.jsp)
+provides free subdomains. Point one to the VM's public IPv4 address and use
+that hostname as `SITE_ADDRESS`; Caddy can then issue HTTPS automatically.
+
+Create an Ubuntu ARM64 VM in the account's home region, install Docker Engine
+with the Compose plugin, clone this repository, configure `.env`, and follow
+the Caddy steps above. The Docker base images and pinned Python packages
+support ARM64. Account setup and VM creation must be completed in the account
+owner's console; this repository does not create cloud resources.
+
 ## Security boundaries
 
 - Every data API requires an authenticated user.
