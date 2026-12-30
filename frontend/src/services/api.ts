@@ -25,6 +25,14 @@ api.interceptors.response.use(
       error.response?.data?.detail;
 
     if (detail) {
+      if (Array.isArray(detail)) {
+        const messages = detail
+          .map((item) => item?.msg)
+          .filter((message): message is string => typeof message === "string");
+        return Promise.reject(
+          new Error(messages.join(" ") || "The submitted information is invalid.")
+        );
+      }
       return Promise.reject(
         new Error(
           typeof detail === "string"

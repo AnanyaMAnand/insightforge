@@ -14,6 +14,10 @@ export default function Auth() {
 
   const submit = async () => {
     setError("");
+    if (mode === "register" && password.length < 12) {
+      setError("Use at least 12 characters for your password.");
+      return;
+    }
     setLoading(true);
     try {
       const response = mode === "login"
@@ -39,7 +43,7 @@ export default function Auth() {
           <label className="auth-field"><span>Name</span><div><User size={16} /><input value={name} onChange={e => setName(e.target.value)} placeholder="Your name" /></div></label>
         )}
         <label className="auth-field"><span>Email</span><div><Mail size={16} /><input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="you@company.com" /></div></label>
-        <label className="auth-field"><span>Password</span><div><LockKeyhole size={16} /><input type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="At least 8 characters" /></div></label>
+        <label className="auth-field"><span>Password</span><div><LockKeyhole size={16} /><input type="password" autoComplete={mode === "register" ? "new-password" : "current-password"} minLength={mode === "register" ? 12 : undefined} value={password} onChange={e => setPassword(e.target.value)} placeholder={mode === "register" ? "At least 12 characters" : "Your password"} /></div></label>
         {error && <p className="upload-error" role="alert">{error}</p>}
         <button className="if-button if-button--primary if-button--md auth-submit" onClick={submit} disabled={loading || !email || !password || (mode === "register" && !name)}>
           {loading ? "Please wait..." : mode === "login" ? "Sign in" : "Create account"}
