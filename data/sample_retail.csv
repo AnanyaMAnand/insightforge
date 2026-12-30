@@ -1,0 +1,153 @@
+Date,Region,Category,Sales,Units_Sold,Profit_Margin
+2025-02-21, Central ,Clothing,,73,0.267
+2025-03-28,East,Clothing,13059.55,74,0.354
+2025-01-22,Central,Furniture,10968.98,112,0.12
+2025-03-01,Central,Electronics,4911.51,65,0.263
+2025-02-18,East,Clothing,6297.98,10,0.441
+2025-01-15,East,Office Supplies,7956.4,73,0.135
+2025-02-20,Central,Electronics,1443.25,114,0.439
+2025-01-09, South ,Appliances,3847.96,32,0.345
+2025-02-13,Central,Clothing,13685.15,34,0.339
+2025-01-02,South,Office Supplies,3180.39,116,0.376
+2025-02-03,South,Office Supplies,9169.55,111,0.149
+2025-03-28,West,Electronics,14436.99,102,0.367
+2025-02-22,South,Electronics,4573.55,67,0.167
+2025-01-15,Central,Electronics,726.73,53,0.25
+2025-01-08, East ,Clothing,10749.43,88,0.375
+2025-01-05,South,Furniture,,104,0.326
+2025-02-03,North,Appliances,11079.29,78,0.413
+2025-03-06,East,Appliances,14589.83,102,0.358
+2025-01-14,East,Electronics,10804.61,17,0.265
+2025-02-20,North,Office Supplies,8667.5,84,0.166
+2025-01-15,East,Appliances,3817.57,13,0.216
+2025-03-27, West ,Furniture,9553.13,38,0.155
+2025-01-28,West,Office Supplies,3205.27,107,0.298
+2025-04-02,North,Electronics,4445.92,79,0.12
+2025-03-18,North,Clothing,600.81,63,0.258
+2025-02-06,North,Clothing,4406.48,33,0.176
+2025-02-01,North,Office Supplies,5772.63,116,0.438
+2025-02-08,South,Clothing,4862.74,37,0.132
+2025-01-02, South ,Office Supplies,1246.44,37,0.42
+2025-01-19,South,Appliances,7597.07,118,0.2
+2025-03-09,East,Clothing,,97,0.275
+2025-04-08,East,Electronics,2685.4,63,0.35
+2025-01-03,West,Office Supplies,10324.68,6,0.289
+2025-01-19,West,Office Supplies,14137.59,50,0.291
+2025-01-01,East,Office Supplies,11160.63,29,0.299
+2025-02-11, East ,Office Supplies,3036.85,117,0.29
+2025-01-02,North,Office Supplies,8595.26,106,0.182
+2025-04-09,East,Clothing,12916.7,51,0.413
+2025-03-16,North,Office Supplies,13529.04,74,0.123
+2025-03-30,East,Electronics,573.39,23,0.301
+2025-02-23,East,Appliances,3751.9,86,0.198
+2025-01-21,West,Clothing,10035.39,70,0.151
+2025-03-27, Central ,Clothing,95000.0,77,0.382
+2025-01-30,North,Office Supplies,10199.4,104,0.196
+2025-02-17,East,Office Supplies,852.58,79,0.178
+2025-04-02,Central,Appliances,,90,0.435
+2025-04-03,North,Appliances,8798.24,117,0.145
+2025-03-26,North,Clothing,2957.64,69,0.429
+2025-02-27,East,Furniture,9417.6,118,0.166
+2025-01-27, South ,Furniture,5176.99,102,0.165
+2025-02-17,Central,Furniture,12235.74,98,0.406
+2025-01-13,West,Furniture,575.18,77,0.184
+2025-01-08,West,Clothing,5400.93,48,0.151
+2025-03-28,East,Electronics,2748.1,117,0.397
+2025-02-27,North,Office Supplies,1063.1,39,0.297
+2025-04-07,Central,Office Supplies,3629.4,76,0.148
+2025-04-06, West ,Clothing,9742.73,88,0.442
+2025-01-30,East,Electronics,6282.9,54,0.366
+2025-03-31,Central,Furniture,14458.4,101,0.35
+2025-01-01,South,Furniture,2768.34,33,0.301
+2025-02-17,North,Appliances,,114,0.364
+2025-03-04,Central,Appliances,6584.2,33,0.237
+2025-03-27,North,Appliances,2183.05,10,0.133
+2025-03-03, West ,Appliances,7375.52,16,0.282
+2025-02-08,West,Electronics,7237.77,79,0.136
+2025-03-10,West,Furniture,4282.96,6,0.428
+2025-04-06,North,Appliances,10417.47,75,0.431
+2025-01-02,North,Office Supplies,8993.75,113,0.31
+2025-02-19,East,Office Supplies,2363.26,98,0.391
+2025-01-12,East,Electronics,14437.26,109,0.185
+2025-01-13, West ,Furniture,1064.97,76,0.231
+2025-03-31,Central,Furniture,10383.4,44,0.206
+2025-01-07,West,Furniture,10602.69,77,0.41
+2025-02-05,North,Appliances,14529.92,68,0.26
+2025-01-24,East,Electronics,11108.89,19,0.203
+2025-04-06,Central,Office Supplies,,91,0.369
+2025-01-30,North,Electronics,7826.16,100,0.226
+2025-02-28, East ,Electronics,1275.54,115,0.4
+2025-01-09,West,Office Supplies,8814.85,77,0.268
+2025-04-09,West,Electronics,8528.69,29,0.432
+2025-01-16,North,Appliances,13998.47,117,0.449
+2025-01-05,East,Appliances,5588.27,18,0.167
+2025-03-15,South,Office Supplies,13069.6,101,0.261
+2025-02-09,South,Electronics,12416.97,86,0.147
+2025-02-06, East ,Appliances,5874.31,98,0.433
+2025-03-30,Central,Office Supplies,5578.16,86,0.279
+2025-02-23,East,Furniture,13642.14,17,0.283
+2025-01-13,South,Office Supplies,8786.36,90,0.373
+2025-02-08,North,Clothing,8958.85,115,0.244
+2025-01-25,North,Appliances,14466.73,6,0.44
+2025-03-02,Central,Appliances,,13,0.303
+2025-01-20, North ,Furniture,2910.12,29,0.217
+2025-01-01,Central,Clothing,13566.79,10,0.213
+2025-04-06,West,Office Supplies,5367.07,24,0.333
+2025-01-08,South,Office Supplies,8963.01,13,0.442
+2025-03-05,East,Electronics,4556.57,52,0.319
+2025-01-29,Central,Clothing,12426.79,114,0.359
+2025-02-16,North,Furniture,1699.85,105,0.302
+2025-01-05, North ,Electronics,7465.37,118,0.244
+2025-01-26,North,Clothing,12710.72,101,0.275
+2025-04-09,North,Appliances,1317.44,104,0.388
+2025-04-05,Central,Clothing,8553.76,93,0.432
+2025-03-15,East,Electronics,3995.73,28,0.203
+2025-02-14,Central,Office Supplies,3815.32,82,0.324
+2025-04-02,South,Furniture,8044.46,93,0.292
+2025-01-12, North ,Office Supplies,,105,0.253
+2025-02-16,Central,Appliances,9770.74,97,0.418
+2025-03-05,West,Furniture,5583.52,72,0.249
+2025-04-01,East,Furniture,5549.7,64,0.379
+2025-01-30,South,Clothing,10615.81,96,0.272
+2025-01-17,South,Electronics,4244.54,57,0.443
+2025-02-22,South,Appliances,3532.4,71,0.233
+2025-01-23, East ,Office Supplies,3137.26,44,0.416
+2025-03-08,East,Appliances,14610.1,74,0.194
+2025-01-21,Central,Furniture,4539.56,25,0.149
+2025-01-01,Central,Electronics,5661.88,107,0.162
+2025-03-31,Central,Clothing,1070.03,96,0.327
+2025-02-25,East,Appliances,537.63,104,0.148
+2025-04-09,Central,Office Supplies,3535.57,47,0.28
+2025-03-31, West ,Furniture,11338.33,9,0.203
+2025-01-07,East,Clothing,,17,0.268
+2025-04-09,East,Electronics,11192.38,25,0.306
+2025-01-17,South,Office Supplies,3881.64,44,0.276
+2025-01-10,East,Electronics,7727.41,14,0.297
+2025-02-03,North,Office Supplies,2349.91,37,0.24
+2025-01-26,South,Clothing,5663.4,118,0.32
+2025-02-02, Central ,Appliances,2716.46,33,0.173
+2025-03-16,North,Clothing,8105.42,52,0.444
+2025-04-05,South,Office Supplies,14557.32,104,0.39
+2025-04-04,East,Electronics,10917.63,66,0.277
+2025-02-14,West,Appliances,3212.13,42,0.26
+2025-04-07,West,Electronics,8182.68,86,0.373
+2025-02-07,Central,Clothing,14014.21,41,0.316
+2025-01-06, South ,Furniture,8454.75,68,0.187
+2025-02-09,South,Office Supplies,4192.29,83,0.371
+2025-03-16,East,Electronics,,90,0.255
+2025-03-16,North,Furniture,3127.88,12,0.365
+2025-01-22,West,Appliances,2526.7,96,0.187
+2025-01-30,East,Appliances,3202.87,32,0.329
+2025-03-03,West,Electronics,13219.41,50,0.389
+2025-02-08, East ,Appliances,4869.98,90,0.286
+2025-01-25,North,Electronics,6176.49,66,0.142
+2025-02-20,East,Clothing,9601.77,43,0.166
+2025-01-15,Central,Electronics,8235.19,107,0.38
+2025-02-07,North,Electronics,10751.22,94,0.167
+2025-03-09,South,Furniture,7662.73,91,0.154
+2025-01-13,West,Appliances,2348.59,50,0.383
+2025-01-05, Central ,Office Supplies,10972.66,87,0.332
+2025-02-05,West,Furniture,4151.09,44,0.18
+2025-03-15,South,Clothing,2723.6,72,0.287
+2025-01-15,East,Office Supplies,7956.4,73,0.135
+2025-02-03,South,Office Supplies,9169.55,111,0.149

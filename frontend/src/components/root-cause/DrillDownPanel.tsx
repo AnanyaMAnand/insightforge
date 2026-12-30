@@ -1,0 +1,2 @@
+import type { RootCauseAnalysis } from "../../types/analysis";
+export default function DrillDownPanel({dimensions, onSelect, onReset}: {dimensions: RootCauseAnalysis["dimensions"]; selectedPath: string[]; onSelect: (dimension: RootCauseAnalysis["dimensions"][number]) => void; onReset: () => void}) { return <div className="surface"><button onClick={onReset}>Reset</button>{dimensions.map(d => <button key={d.dimension} onClick={() => onSelect(d)}>{d.dimension}</button>)}</div>; }
